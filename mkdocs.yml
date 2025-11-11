@@ -1,0 +1,65 @@
+site_name: DON Documentation
+site_url: https://don.readthedocs.io/
+theme:
+  name: material
+  font:
+    text: Inter
+    code: Red Hat Mono
+  palette:
+    # Dark Mode
+    - scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Dark mode
+      accent: deep purple
+
+    # Light Mode
+    - scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Light mode
+      primary: blue
+      accent: deep orange
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.expand
+    - navigation.path
+    - toc.follow
+nav:
+  - Introduction:
+      - Overview: introduction/index.md
+      - What is DON?: introduction/what-is-don.md
+      - Background: introduction/background.md
+      - Administrative: introduction/administrative.md
+      - Getting Started:
+          - Overview: introduction/getting-started/index.md
+          - Windows Installation & Setup: introduction/getting-started/don-setup.md
+          - Mac Installation & Setup: introduction/getting-started/mac-don-setup.md
+  - Design Docs:
+      - Overview: design-docs/index.md
+      - Close Range Terrain Rendering:
+          - Overview: design-docs/close-range/index.md
+          - Cesium: design-docs/close-range/cesium.md
+          - Planet Spawner: design-docs/close-range/planet-spawner.md
+      - Long Range Rendering:
+          - DON Components: design-docs/architecture/don-components.md
+  - Using DON:
+      - Overview: using-don/index.md
+      - User Interface: using-don/user-interface.md
+      - Building and Packaging: using-don/building-and-packaging.md
+      - Running Simulations: using-don/running-simulations.md
+      - Demo Testing:
+          - Making Testing Simulations: using-don/making-simulations.md
+plugins:
+  - search
+  - mkdoxy:
+      projects:
+        myProjectCpp: # name of project must be alphanumeric + numbers (without spaces)
+          src-dirs: path/to/src/project1 # path to source code (support multiple paths separated by space) => INPUT
+          full-doc: True # if you want to generate full documentation
+          doxy-cfg: # standard doxygen configuration (key: value)
+            FILE_PATTERNS: '*.cpp *.h*' # specify file patterns to filter out
+            RECURSIVE: True # recursive search in source directories
